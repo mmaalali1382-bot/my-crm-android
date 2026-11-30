@@ -30,6 +30,7 @@ import CustomerManagement from './CustomerManagement'
 import SmartEntry from './SmartEntry'
 import Expenses from './Expenses'
 import CustomerReports from './CustomerReports'
+import CustomerProfile from './CustomerProfile'
 const emptyCustomerDetails: CustomerDetails = {
   alternatePhone: '',
   city: '',
@@ -112,6 +113,8 @@ export default function App() {
   const [savingGoals, setSavingGoals] = useState(false)
 
   const [query, setQuery] = useState('')
+    const [selectedCustomer, setSelectedCustomer] =
+    useState<Customer | null>(null)
   const [productQuery, setProductQuery] = useState('')
 
   const [showForm, setShowForm] = useState(false)
@@ -863,13 +866,25 @@ export default function App() {
           {loading ? (
             <p className="empty">در حال دریافت مشتری‌ها...</p>
           ) : (
-            <CustomerManagement
-              customers={customers}
-              query={query}
-              onQueryChange={setQuery}
-              onEdit={openEditForm}
-              onDelete={removeCustomer}
-            />
+                        {selectedCustomer ? (
+              <CustomerProfile
+                customer={selectedCustomer}
+                onBack={() => setSelectedCustomer(null)}
+                onEdit={customer => {
+                  setSelectedCustomer(null)
+                  void openEditForm(customer)
+                }}
+              />
+            ) : (
+              <CustomerManagement
+                customers={customers}
+                query={query}
+                onQueryChange={setQuery}
+                onEdit={openEditForm}
+                onDelete={removeCustomer}
+                onProfile={setSelectedCustomer}
+              />
+            )}
           )}
         </main>
       )}
