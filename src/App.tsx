@@ -626,21 +626,27 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <NavigationDrawer
-          activeTab={tab}
-          onNavigate={setTab}
-        />
+  <NavigationDrawer
+    activeTab={tab}
+    onNavigate={setTab}
+  />
 
-        <div style={{ flex: 1 }}>
-          <div className="eyebrow">مدیریت هوشمند ارتباط با مشتری</div>
-          <h1>CRM شخصی</h1>
-        </div>
+  <div className="topbar-brand">
+    <div className="topbar-title">CRM شخصی</div>
+    <div className="topbar-subtitle">
+      مدیریت فروش و مشتریان
+    </div>
+  </div>
 
-        <button className="icon-btn" aria-label="اعلان‌ها">
-          <Bell size={21} />
-        </button>
-      </header>
-
+  <button
+    className="icon-btn topbar-notification"
+    aria-label="رفتن به پیگیری‌ها"
+    title="پیگیری‌ها"
+    onClick={() => setTab('پیگیری‌ها')}
+  >
+    <Bell size={21} />
+  </button>
+</header>
       {error && (
         <div className="empty" role="alert" style={{ color: '#a33c48' }}>
           {error}
