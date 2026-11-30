@@ -112,9 +112,6 @@ export default function App() {
   const [goalDailyInput, setGoalDailyInput] = useState('0')
   const [savingGoals, setSavingGoals] = useState(false)
 
-  const [query, setQuery] = useState('')
-    const [selectedCustomer, setSelectedCustomer] =
-    useState<Customer | null>(null)
   const [productQuery, setProductQuery] = useState('')
 
   const [showForm, setShowForm] = useState(false)
