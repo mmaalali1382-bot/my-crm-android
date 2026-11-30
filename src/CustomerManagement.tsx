@@ -32,6 +32,7 @@ type Props = {
   onQueryChange: (value: string) => void
   onEdit: (customer: Customer) => void
   onDelete: (customer: Customer) => void
+onProfile: (customer: Customer) => void
 }
 
 const today = () => {
@@ -56,9 +57,10 @@ const priorityRank: Record<string, number> = {
 export default function CustomerManagement({
   customers,
   query,
-  onQueryChange,
+    onQueryChange,
   onEdit,
-  onDelete
+  onDelete,
+  onProfile
 }: Props) {
   const [details, setDetails] = useState<
     Record<number, CustomerDetails>
@@ -434,8 +436,13 @@ export default function CustomerManagement({
               </div>
             )}
 
-            {!isExpanded && (
+                        {!isExpanded && (
               <div className="customer-actions">
+
+                <button onClick={() => onProfile(customer)}>
+                  <FileText size={16} />
+                  پروفایل
+                </button>
 
                 <button onClick={() => onEdit(customer)}>
                   <Pencil size={16} />
