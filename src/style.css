@@ -36,12 +36,12 @@ button {
 .topbar {
   background: #101b35;
   color: #fff;
-  padding: 14px 16px;
+  padding: 38px 16px 14px;
   display: flex;
   align-items: center;
   gap: 12px;
   border-radius: 0 0 18px 18px;
-  min-height: 76px;
+  min-height: 100px;
 }
 
 .topbar-brand {
