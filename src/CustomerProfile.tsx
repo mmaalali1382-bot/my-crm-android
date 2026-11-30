@@ -355,7 +355,7 @@ export default function CustomerProfile({
                   >
                     {item.productName} × {money(item.quantity)}
                   </small>
-                )}
+                ))}
               </article>
             ))}
           </section>
