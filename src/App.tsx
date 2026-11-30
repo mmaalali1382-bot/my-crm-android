@@ -863,28 +863,27 @@ export default function App() {
             </button>
           </div>
 
-          {loading ? (
+                    {loading ? (
             <p className="empty">در حال دریافت مشتری‌ها...</p>
+          ) : selectedCustomer ? (
+            <CustomerProfile
+              customer={selectedCustomer}
+              onBack={() => setSelectedCustomer(null)}
+              onEdit={customer => {
+                setSelectedCustomer(null)
+                void openEditForm(customer)
+              }}
+            />
           ) : (
-                        {selectedCustomer ? (
-              <CustomerProfile
-                customer={selectedCustomer}
-                onBack={() => setSelectedCustomer(null)}
-                onEdit={customer => {
-                  setSelectedCustomer(null)
-                  void openEditForm(customer)
-                }}
-              />
-            ) : (
-              <CustomerManagement
-                customers={customers}
-                query={query}
-                onQueryChange={setQuery}
-                onEdit={openEditForm}
-                onDelete={removeCustomer}
-                onProfile={setSelectedCustomer}
-              />
-            )}
+            <CustomerManagement
+              customers={customers}
+              query={query}
+              onQueryChange={setQuery}
+              onEdit={openEditForm}
+              onDelete={removeCustomer}
+              onProfile={setSelectedCustomer}
+            />
+          )}
         </main>
       )}
 
