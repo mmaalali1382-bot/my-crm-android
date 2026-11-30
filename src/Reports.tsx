@@ -49,8 +49,38 @@ const dateKey = (value: string) => {
   return value.slice(0, 10).replace(/\//g, '-')
 }
 
-const orderDate = (value: string) => dateKey(value || '')
+const orderDate = (value: string) => {
+  if (!value) return ''
 
+  const trimmed = value.trim()
+
+  // اگر فقط تاریخ باشد، همان تاریخ را نگه می‌داریم
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+    return trimmed
+  }
+
+  // تاریخ‌های ذخیره‌شده در SQLite به‌صورت UTC هستند
+  const normalized = trimmed.includes('T')
+    ? trimmed
+    : trimmed.replace(' ', 'T')
+
+  const hasTimezone = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(normalized)
+
+  const parsed = new Date(
+    hasTimezone ? normalized : `${normalized}Z`
+  )
+
+  if (Number.isNaN(parsed.getTime())) {
+    return dateKey(trimmed)
+  }
+
+  // تبدیل به تاریخ محلی گوشی
+  return [
+    parsed.getFullYear(),
+    String(parsed.getMonth() + 1).padStart(2, '0'),
+    String(parsed.getDate()).padStart(2, '0')
+  ].join('-')
+}
 const displayDate = (value: string) => {
   const key = orderDate(value)
   if (!key) return 'نامشخص'
