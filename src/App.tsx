@@ -29,6 +29,7 @@ import NavigationDrawer from './NavigationDrawer'
 import CustomerManagement from './CustomerManagement'
 import SmartEntry from './SmartEntry'
 import Expenses from './Expenses'
+import CustomerReports from './CustomerReports'
 const emptyCustomerDetails: CustomerDetails = {
   alternatePhone: '',
   city: '',
@@ -1043,6 +1044,13 @@ export default function App() {
 
       {tab === 'هزینه‌ها' && <Expenses />}
 
+{tab === 'گزارش‌های مشتریان' && (
+  <CustomerReports
+    customers={customers}
+    orders={orders}
+  />
+)}
+      
       {tab === 'دستیار ثبت' && (
   <SmartEntry onSaved={refreshAll} />
 )}
