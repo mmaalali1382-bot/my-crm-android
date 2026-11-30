@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   Menu, X, Home, Users, Package, ClipboardList,
   CalendarDays, Wallet, ShieldCheck, ChevronLeft,
-  Sun, Moon, Monitor, MessageCircle, BarChart3, Sparkles
+  Sun, Moon, Monitor, MessageCircle, BarChart3, Sparkles, Receipt
 } from 'lucide-react'
 
 type NavigationDrawerProps = {
@@ -22,7 +22,8 @@ const items = [
   { label: 'پیگیری‌ها', icon: CalendarDays },
   { label: 'پرداخت‌ها', icon: Wallet },
   { label: 'گزارش‌های مالی', icon: BarChart3 },
-  { label: 'پشتیبان‌گیری', icon: ShieldCheck }
+{ label: 'هزینه‌ها', icon: Receipt },
+{ label: 'پشتیبان‌گیری', icon: ShieldCheck }
 ]
 
 export default function NavigationDrawer({
