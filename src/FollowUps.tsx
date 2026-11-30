@@ -287,6 +287,15 @@ export default function FollowUps() {
               marginBottom: 10
             }}>
               <strong>{item.customerName || 'مشتری حذف‌شده'}</strong>
+{item.customerPhone && (
+  <a
+    href={`tel:${item.customerPhone}`}
+    className="text-sm text-blue-600"
+    dir="ltr"
+  >
+    {item.customerPhone}
+  </a>
+)}
               <p style={{ margin: '7px 0', fontSize: 14 }}>{item.topic}</p>
               <small style={{
                 color: item.dueDate < today() ? '#b42318' :
