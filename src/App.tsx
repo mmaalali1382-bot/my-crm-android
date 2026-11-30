@@ -885,7 +885,6 @@ export default function App() {
                 onProfile={setSelectedCustomer}
               />
             )}
-          )}
         </main>
       )}
 
