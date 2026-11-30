@@ -22,6 +22,7 @@ const items = [
   { label: 'پیگیری‌ها', icon: CalendarDays },
   { label: 'پرداخت‌ها', icon: Wallet },
   { label: 'گزارش‌های مالی', icon: BarChart3 },
+  { label: 'گزارش‌های مشتریان', icon: Users },
 { label: 'هزینه‌ها', icon: Receipt },
 { label: 'پشتیبان‌گیری', icon: ShieldCheck }
 ]
