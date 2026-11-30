@@ -72,13 +72,15 @@ export default function NavigationDrawer({
   return (
     <>
       <button
-        className="icon-btn"
-        aria-label="باز کردن منو"
-        onClick={() => setOpen(true)}
-      >
-        <Menu size={23} />
-      </button>
-
+  className="icon-btn menu-btn"
+  aria-label="باز کردن منو"
+  title="منوی برنامه"
+  onClick={() => setOpen(true)}
+>
+  <Menu size={22} />
+  <span>منو</span>
+</button>
+      
       {open && (
         <div
           onClick={() => setOpen(false)}
