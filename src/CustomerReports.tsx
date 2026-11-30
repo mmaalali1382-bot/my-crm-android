@@ -187,27 +187,121 @@ export default function CustomerReports({
           marginBottom: 16
         }}
       >
-        <article className="stats-card">
-          <small>کل مشتریان</small>
-          <strong>{money(customers.length)}</strong>
-        </article>
+        <article
+  className="stats-card"
+  style={{
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    justifyContent: 'center',
+    gap: 8,
+    minWidth: 0,
+    padding: 14,
+    textAlign: 'right',
+    direction: 'rtl',
+    boxSizing: 'border-box'
+  }}
+>
+  <small>کل مشتریان</small>
+  <strong style={{ fontSize: 22, lineHeight: 1.5 }}>
+    {money(customers.length)}
+  </strong>
+</article>
 
-        <article className="stats-card">
-          <small>مشتریان بدهکار</small>
-          <strong>{money(debtCustomers.length)}</strong>
-        </article>
+<article
+  className="stats-card"
+  style={{
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    justifyContent: 'center',
+    gap: 8,
+    minWidth: 0,
+    padding: 14,
+    textAlign: 'right',
+    direction: 'rtl',
+    boxSizing: 'border-box'
+  }}
+>
+  <small>مشتریان بدهکار</small>
+  <strong style={{ fontSize: 22, lineHeight: 1.5 }}>
+    {money(debtCustomers.length)}
+  </strong>
+</article>
 
-        <article className="stats-card">
-          <small>مجموع بدهی</small>
-          <strong>{money(totalDebt)}</strong>
-          <small>تومان</small>
-        </article>
+{topCustomers.map((customer, index) => (
+  <article
+    className="customer"
+    key={customer.customerId}
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'stretch',
+      gap: 10,
+      padding: 16,
+      marginBottom: 12,
+      width: '100%',
+      minWidth: 0,
+      boxSizing: 'border-box',
+      direction: 'rtl',
+      textAlign: 'right'
+    }}
+  >
+    <b style={{ display: 'block', lineHeight: 1.8 }}>
+      {money(index + 1)}. {customer.customerName}
+    </b>
 
-        <article className="stats-card">
-          <small>غیرفعال‌ها</small>
-          <strong>{money(totalInactive)}</strong>
-          <small>با فیلتر انتخاب‌شده</small>
-        </article>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 4,
+        minWidth: 0
+      }}
+    >
+      <small>مبلغ خرید</small>
+      <strong
+        style={{
+          fontSize: 20,
+          lineHeight: 1.8,
+          overflowWrap: 'anywhere'
+        }}
+      >
+        {money(customer.totalSales)} تومان
+      </strong>
+    </div>
+
+    <small>
+      تعداد سفارش: {money(customer.orderCount)}
+    </small>
+
+    <small>
+      آخرین خرید: {dateLabel(customer.lastPurchase)}
+    </small>
+  </article>
+))}
+       
+<article
+  className="stats-card"
+  style={{
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    justifyContent: 'center',
+    gap: 8,
+    minWidth: 0,
+    padding: 14,
+    textAlign: 'right',
+    direction: 'rtl',
+    boxSizing: 'border-box'
+  }}
+>
+  <small>غیرفعال‌ها</small>
+  <strong style={{ fontSize: 22, lineHeight: 1.5 }}>
+    {money(totalInactive)}
+  </strong>
+  <small>با فیلتر انتخاب‌شده</small>
+</article>
       </div>
 
       <div className="customer-filters">
