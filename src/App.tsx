@@ -113,6 +113,9 @@ export default function App() {
   const [savingGoals, setSavingGoals] = useState(false)
 
   const [productQuery, setProductQuery] = useState('')
+  const [query, setQuery] = useState('')
+const [selectedProfileCustomer, setSelectedProfileCustomer] =
+  useState<Customer | null>(null)
 
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Customer | null>(null)
@@ -862,12 +865,12 @@ export default function App() {
 
                     {loading ? (
             <p className="empty">در حال دریافت مشتری‌ها...</p>
-          ) : selectedCustomer ? (
+          ) : selectedProfileCustomer ? (
             <CustomerProfile
-              customer={selectedCustomer}
-              onBack={() => setSelectedCustomer(null)}
+              customer={selectedProfileCustomer}
+              onBack={() => setSelectedProfileCustomer(null)}
               onEdit={customer => {
-                setSelectedCustomer(null)
+                setSelectedProfileCustomer(null)
                 void openEditForm(customer)
               }}
             />
@@ -878,7 +881,7 @@ export default function App() {
               onQueryChange={setQuery}
               onEdit={openEditForm}
               onDelete={removeCustomer}
-              onProfile={setSelectedCustomer}
+              onProfile={setSelectedProfileCustomer}
             />
           )}
         </main>
