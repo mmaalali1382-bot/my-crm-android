@@ -209,6 +209,30 @@ export async function initializeDatabase(): Promise<SQLiteDBConnection> {
     );
   `);
 
+  // افزودن شناسه مالک به اطلاعات قبلی، بدون حذف داده‌ها
+  const ownerTables = [
+    'customers',
+    'orders',
+    'payments',
+    'expenses'
+  ]
+
+  for (const table of ownerTables) {
+    const columns = await db.query(
+      `PRAGMA table_info(${table})`
+    )
+
+    const hasOwnerId = (columns.values || []).some(
+      column => column.name === 'owner_id'
+    )
+
+    if (!hasOwnerId) {
+      await db.execute(
+        `ALTER TABLE ${table} ADD COLUMN owner_id TEXT`
+      )
+    }
+  }
+  
   await db.execute('PRAGMA foreign_keys = ON');
 
   return db;
