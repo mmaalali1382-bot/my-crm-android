@@ -199,6 +199,14 @@ export async function initializeDatabase(): Promise<SQLiteDBConnection> {
       FOREIGN KEY(customer_id) REFERENCES customers(id),
       FOREIGN KEY(order_id) REFERENCES orders(id)
     );
+    
+        CREATE TABLE IF NOT EXISTS crm_users (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      role TEXT NOT NULL CHECK(role IN ('expert', 'manager')),
+      is_active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
   `);
 
   await db.execute('PRAGMA foreign_keys = ON');
