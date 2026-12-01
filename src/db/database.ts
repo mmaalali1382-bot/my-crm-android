@@ -1262,7 +1262,7 @@ async function hashPin(
   const bits = await crypto.subtle.deriveBits(
     {
       name: 'PBKDF2',
-      salt: hexToBytes(saltHex),
+      salt: new Uint8Array(hexToBytes(saltHex)),
       iterations: 120000,
       hash: 'SHA-256'
     },
