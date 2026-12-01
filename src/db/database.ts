@@ -232,6 +232,24 @@ export async function initializeDatabase(): Promise<SQLiteDBConnection> {
       )
     }
   }
+
+  // ساخت کارشناس پیش‌فرض برای اطلاعات فعلی
+  await db.run(
+    `INSERT OR IGNORE INTO crm_users
+     (id, name, role, is_active)
+     VALUES (?, ?, ?, ?)`,
+    ['local-expert', 'کارشناس اصلی', 'expert', 1]
+  )
+
+  // اتصال اطلاعات قبلی به کارشناس اصلی
+  for (const table of ownerTables) {
+    await db.run(
+      `UPDATE ${table}
+       SET owner_id = ?
+       WHERE owner_id IS NULL`,
+      ['local-expert']
+    )
+  }
   
   await db.execute('PRAGMA foreign_keys = ON');
 
