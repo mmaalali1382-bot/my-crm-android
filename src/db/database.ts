@@ -1222,6 +1222,160 @@ export async function deleteExpense(id: number): Promise<void> {
   await d.run('DELETE FROM expenses WHERE id=?', [id]);
 }
 
+export type CrmUserRecord = {
+  id: string
+  name: string
+  role: 'expert' | 'manager'
+  isActive: number
+}
+
+function bytesToHex(bytes: Uint8Array): string {
+  return Array.from(bytes)
+    .map(byte => byte.toString(16).padStart(2, '0'))
+    .join('')
+}
+
+function hexToBytes(hex: string): Uint8Array {
+  const bytes = new Uint8Array(hex.length / 2)
+
+  for (let i = 0; i < bytes.length; i++) {
+    bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16)
+  }
+
+  return bytes
+}
+
+async function hashPin(
+  pin: string,
+  saltHex: string
+): Promise<string> {
+  const encoder = new TextEncoder()
+
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(pin),
+    'PBKDF2',
+    false,
+    ['deriveBits']
+  )
+
+  const bits = await crypto.subtle.deriveBits(
+    {
+      name: 'PBKDF2',
+      salt: hexToBytes(saltHex),
+      iterations: 120000,
+      hash: 'SHA-256'
+    },
+    key,
+    256
+  )
+
+  return bytesToHex(new Uint8Array(bits))
+}
+
+export async function createCrmUser(
+  id: string,
+  name: string,
+  role: 'expert' | 'manager',
+  pin: string
+): Promise<void> {
+  const d = await initializeDatabase()
+
+  if (!id.trim() || !name.trim()) {
+    throw new Error('شناسه و نام کاربر را وارد کنید.')
+  }
+
+  if (!/^\d{4,8}$/.test(pin)) {
+    throw new Error('PIN باید ۴ تا ۸ رقم باشد.')
+  }
+
+  const salt = bytesToHex(
+    crypto.getRandomValues(new Uint8Array(16))
+  )
+
+  const pinHash = await hashPin(pin, salt)
+
+  await d.run(
+    `INSERT INTO crm_users
+     (id, name, role, is_active, pin_salt, pin_hash)
+     VALUES (?, ?, ?, 1, ?, ?)`,
+    [id.trim(), name.trim(), role, salt, pinHash]
+  )
+}
+
+export async function setCrmUserPin(
+  userId: string,
+  pin: string
+): Promise<void> {
+  const d = await initializeDatabase()
+
+  if (!/^\d{4,8}$/.test(pin)) {
+    throw new Error('PIN باید ۴ تا ۸ رقم باشد.')
+  }
+
+  const salt = bytesToHex(
+    crypto.getRandomValues(new Uint8Array(16))
+  )
+
+  const pinHash = await hashPin(pin, salt)
+
+  await d.run(
+    `UPDATE crm_users
+     SET pin_salt = ?, pin_hash = ?
+     WHERE id = ? AND is_active = 1`,
+    [salt, pinHash, userId]
+  )
+}
+
+export async function verifyCrmUserPin(
+  userId: string,
+  pin: string
+): Promise<CrmUserRecord | null> {
+  const d = await initializeDatabase()
+
+  const result = await d.query(
+    `SELECT id, name, role, is_active, pin_salt, pin_hash
+     FROM crm_users
+     WHERE id = ? AND is_active = 1`,
+    [userId]
+  )
+
+  const user = result.values?.[0]
+
+  if (!user?.pin_salt || !user?.pin_hash) {
+    return null
+  }
+
+  const enteredHash = await hashPin(
+    pin,
+    String(user.pin_salt)
+  )
+
+  if (enteredHash !== String(user.pin_hash)) {
+    return null
+  }
+
+  return {
+    id: String(user.id),
+    name: String(user.name),
+    role: user.role as 'expert' | 'manager',
+    isActive: Number(user.is_active)
+  }
+}
+
+export async function getCrmUsers(): Promise<CrmUserRecord[]> {
+  const d = await initializeDatabase()
+
+  const result = await d.query(
+    `SELECT id, name, role, is_active AS isActive
+     FROM crm_users
+     WHERE is_active = 1
+     ORDER BY name`
+  )
+
+  return (result.values || []) as CrmUserRecord[]
+}
+
 // ================================
 // پشتیبان‌گیری و بازیابی دیتابیس
 // ================================
