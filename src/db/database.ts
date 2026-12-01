@@ -614,9 +614,10 @@ export async function getOrders(): Promise<OrderRecord[]> {
       o.notes,
       o.created_at AS createdAt
     FROM orders o
-    LEFT JOIN customers c ON c.id = o.customer_id
-    ORDER BY o.id DESC
-  `);
+LEFT JOIN customers c ON c.id = o.customer_id
+WHERE o.owner_id = ?
+ORDER BY o.id DESC
+  `, [getActiveCrmUserId()]);
 
   const orders = (result.values || []) as Omit<OrderRecord, 'items'>[];
   const output: OrderRecord[] = [];
