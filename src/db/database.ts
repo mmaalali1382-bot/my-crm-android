@@ -9,6 +9,16 @@ const DB_NAME = 'my_crm';
 const sqlite = new SQLiteConnection(CapacitorSQLite);
 let db: SQLiteDBConnection | null = null;
 
+let activeCrmUserId = 'local-expert';
+
+export function setActiveCrmUserId(userId: string): void {
+  activeCrmUserId = userId;
+}
+
+export function getActiveCrmUserId(): string {
+  return activeCrmUserId;
+}
+
 export type CustomerRecord = {
   id: number;
   name: string;
@@ -280,12 +290,15 @@ export async function getCustomers(): Promise<CustomerRecord[]> {
   const d = await initializeDatabase();
 
   const r = await d.query(
-    'SELECT id,name,phone,company,stage,notes FROM customers ORDER BY id DESC'
+    `SELECT id,name,phone,company,stage,notes
+     FROM customers
+     WHERE owner_id = ?
+     ORDER BY id DESC`,
+    [getActiveCrmUserId()]
   );
 
   return (r.values || []) as CustomerRecord[];
 }
-
 export async function addCustomer(
   name: string,
   phone: string
@@ -293,11 +306,16 @@ export async function addCustomer(
   const d = await initializeDatabase();
 
   await d.run(
-    'INSERT INTO customers(name,phone,stage) VALUES(?,?,?)',
-    [name.trim(), phone.trim(), 'مشتری جدید']
+    `INSERT INTO customers(name,phone,stage,owner_id)
+     VALUES(?,?,?,?)`,
+    [
+      name.trim(),
+      phone.trim(),
+      'مشتری جدید',
+      getActiveCrmUserId()
+    ]
   );
 }
-
 export async function updateCustomer(
   id: number,
   name: string,
