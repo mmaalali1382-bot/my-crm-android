@@ -209,6 +209,26 @@ export async function initializeDatabase(): Promise<SQLiteDBConnection> {
     );
   `);
 
+  // افزودن فیلدهای ورود کاربران بدون حذف کاربران قبلی
+  const userColumns = await db.query(
+    'PRAGMA table_info(crm_users)'
+  )
+
+  const existingUserColumns = (userColumns.values || [])
+    .map(column => String(column.name))
+
+  if (!existingUserColumns.includes('pin_salt')) {
+    await db.execute(
+      'ALTER TABLE crm_users ADD COLUMN pin_salt TEXT'
+    )
+  }
+
+  if (!existingUserColumns.includes('pin_hash')) {
+    await db.execute(
+      'ALTER TABLE crm_users ADD COLUMN pin_hash TEXT'
+    )
+  }
+  
   // افزودن شناسه مالک به اطلاعات قبلی، بدون حذف داده‌ها
   const ownerTables = [
     'customers',
